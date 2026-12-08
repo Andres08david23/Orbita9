@@ -231,3 +231,5 @@ h2 { color:var(--cian); letter-spacing:4px; text-shadow:0 0 14px var(--cian); }
 
 #opcion-pantalla { display:block; margin:6px auto; font-size:13px; }
 #opcion-pantalla[hidden], #controles button[hidden], html[data-modo="computador"] #opcion-pantalla, html[data-modo="computador"] #b-pantalla { display:none !important; }
+
+html[data-modo="celular"] #escena canvas { touch-action:none; }

@@ -82,6 +82,26 @@ export class Hud {
     for (const evento of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       zona.addEventListener(evento, e => { if (e.pointerId === this.joy?.id) this.limpiarEntrada(); });
     }
+    // Solo cuentan los dedos que comenzaron sobre el campo, fuera de los controles.
+    const campo = this.escena.renderer.domElement;
+    let pellizco = null;
+    const ajustarCamara = e => {
+      const dedos = e.targetTouches;
+      if (!this.movil || dedos.length !== 2 || $('hud').classList.contains('oculto')) {
+        pellizco = null;
+        return;
+      }
+      const [a, b] = dedos;
+      const distancia = Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY));
+      if (!pellizco || e.type !== 'touchmove') {
+        pellizco = { distancia, zoom: this.escena.zoom };
+        return;
+      }
+      this.escena.zoom = Math.max(1, Math.min(1.4, pellizco.zoom * pellizco.distancia / distancia));
+    };
+    for (const evento of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+      campo.addEventListener(evento, ajustarCamara, { passive: true });
+    }
     const interrumpir = () => {
       this.limpiarEntrada();
       if (this.movil && !$('hud').classList.contains('oculto') && !this.sim.pausado) this.pausa();
