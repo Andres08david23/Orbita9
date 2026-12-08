@@ -33,13 +33,41 @@ hud.alReiniciar = reiniciar;
 try { const m = Number(localStorage.getItem('orbita9-mejor') || 0); if (m) $('mejor').textContent = `Tu mejor puntaje: ${m}`; } catch { /* sin almacenamiento */ }
 
 let jugando = false;
-$('b-jugar').onclick = () => { hud.pista(''); sonido.iniciar(); $('titulo').classList.add('oculto'); $('hud').classList.remove('oculto'); jugando = true; };
+const raiz = document.documentElement;
+const admitePantalla = document.fullscreenEnabled && typeof raiz.requestFullscreen === 'function';
+$('opcion-pantalla').hidden = $('b-pantalla').hidden = !admitePantalla;
+async function cambiarPantalla() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await raiz.requestFullscreen();
+  } catch {
+    hud.pista('El navegador no permitió la pantalla completa.', 3000);
+  }
+}
+$('b-pantalla').onclick = cambiarPantalla;
+document.addEventListener('fullscreenchange', () => {
+  const etiqueta = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
+  $('b-pantalla').setAttribute('aria-label', etiqueta);
+  $('b-pantalla').title = etiqueta;
+});
+$('b-jugar').onclick = () => {
+  hud.pista('');
+  if (hud.movil) {
+    if (admitePantalla && $('pedir-pantalla').checked && !document.fullscreenElement) cambiarPantalla();
+    escena.setBloom(false);
+    $('b-bloom').style.opacity = 0.45;
+  }
+  sonido.iniciar();
+  $('titulo').classList.add('oculto');
+  $('hud').classList.remove('oculto');
+  jugando = true;
+};
 window.addEventListener('pointerdown', () => sonido.iniciar(), { once: true });
 
 let previo = performance.now();
 function bucle(ahora) {
   const dt = Math.min(0.1, (ahora - previo) / 1000); previo = ahora;
-  if (jugando) { hud.sim.avanzar(dt, hud.movil ? 0.25 : undefined); hud.actualizar(dt); }
+  if (jugando) { hud.sim.avanzar(dt); hud.actualizar(dt); }
   escena.actualizar(dt);
   requestAnimationFrame(bucle);
 }

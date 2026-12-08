@@ -177,7 +177,7 @@ h2 { color:var(--cian); letter-spacing:4px; text-shadow:0 0 14px var(--cian); }
 }
 #aviso-mejora { transform:translateX(-50%); }
 
-#abrir-cartas, #girar { display:none; }
+#girar { display:none; }
 @media (orientation:portrait) {
   :where(html[data-modo="celular"]):has(#titulo.oculto) {
   #girar { position:fixed; inset:0; z-index:30; background:#090b19; display:grid; align-content:center; justify-items:center; gap:10px; }
@@ -204,11 +204,9 @@ h2 { color:var(--cian); letter-spacing:4px; text-shadow:0 0 14px var(--cian); }
   #vida-caja .nivel { font-size:9px !important; letter-spacing:0 !important; }
   #centro { top:var(--alto); } #h-escenario { font-size:9px; letter-spacing:2px; } #h-oleada { font-size:15px; } #h-tiempo { font-size:10px; } #jefe-caja { width:140px; }
   #bandeja { bottom:var(--pie); z-index:4; }
-  #abrir-cartas { display:block; pointer-events:auto; background:#161e30; color:#ddfbff; border:0; border-radius:6px; min-height:44px; padding:0 15px; font-size:13px; }
-  #bandeja:not(.desplegada) #m-cartas, #bandeja.desplegada #abrir-cartas { display:none; }
   #m-cartas { max-width:54vw; } .carta { width:108px; min-height:46px; padding:5px 7px; }
   .carta .cabecera { margin-bottom:2px; } .carta .ico { width:15px; height:15px; } .carta .nombre { font-size:11px; } .carta .ben { font-size:10px; }
-  .carta kbd, .carta .det { display:none !important; }
+  .carta kbd, .carta .ben, .carta .nota, .carta .det { display:none !important; }
   #pista { bottom:calc(var(--pie) + 68px); font-size:12px; }
   #hud.en-pausa #bandeja { visibility:hidden; }
   .pantalla { padding:8px; } .caja-titulo { margin:auto; padding:12px 18px; }
@@ -230,3 +228,6 @@ h2 { color:var(--cian); letter-spacing:4px; text-shadow:0 0 14px var(--cian); }
   #titulo h1 { font-size:clamp(32px,10vw,64px); }
 }
 #b-jugar:disabled { opacity:.45; }
+
+#opcion-pantalla { display:block; margin:6px auto; font-size:13px; }
+#opcion-pantalla[hidden], #controles button[hidden], html[data-modo="computador"] #opcion-pantalla, html[data-modo="computador"] #b-pantalla { display:none !important; }

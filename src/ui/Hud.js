@@ -91,12 +91,7 @@ export class Hud {
     matchMedia('(orientation: portrait)').addEventListener('change', e => {
       if (e.matches && this.movil) interrumpir();
     });
-    $('abrir-cartas').onclick = () => {
-      if (this.sim.pausado) return;
-      $('bandeja').classList.add('desplegada');
-      $('abrir-cartas').setAttribute('aria-expanded', 'true');
-      this.abiertaT = performance.now();
-    };
+
   }
 
   limpiarEntrada() {
@@ -157,7 +152,7 @@ export class Hud {
   // ── selector de mejoras ─────────────────────────────────────────────────────────────────────
   elegir(id) {
     if (this.sim.pausado || this.bloqueo || !this.sim.eligiendo) return;
-    if (performance.now() - (this.abiertaT || 0) < SELECTOR.guardia * 1000) return; // evita elecciones accidentales al abrirse
+    if (!this.movil && performance.now() - (this.abiertaT || 0) < SELECTOR.guardia * 1000) return; // evita elecciones accidentales al abrirse
     this.sim.elegirMejora(id);
   }
   marcar(id) { document.querySelectorAll('#m-cartas .carta').forEach((c) => c.classList.add(c.dataset.id === id ? 'elegida' : 'otra')); }
@@ -177,15 +172,12 @@ export class Hud {
     const s = this.sim;
     if (!s.eligiendo) return;
     clearTimeout(this.trSale); // si la bandeja anterior se estaba cerrando, que no esconda la nueva
-    $('bandeja').classList.remove('desplegada');
-    $('abrir-cartas').setAttribute('aria-expanded', 'false');
-    $('abrir-cartas').textContent = s.fase === 'transicion' ? 'Elegir herencia' : 'Subir de nivel';
     this.sonido.tocar('nivel'); this.pista('');
     const cont = $('m-cartas'), esc = (t) => String(t).replace(/</g, '&lt;');
     cont.innerHTML = s.opciones.map((o, i) => `
       <button type="button" class="carta" data-id="${o.id}" style="--c:${o.css}">
         <span class="cabecera"><span class="ico">${icono(o.icono)}</span><kbd>${i + 1}</kbd></span>
-        <strong class="nombre">${esc(o.titulo)}</strong>
+        <strong class="nombre">${esc(this.movil && o.id.startsWith('p:') ? o.beneficio : o.titulo)}</strong>
         <span class="ben">${esc(o.beneficio)}</span>
         ${o.nota ? `<span class="nota">${esc(o.nota)}</span>` : ''}
         <span class="det">${esc(o.detalle || o.desc || '')}</span>

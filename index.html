@@ -23,6 +23,7 @@
     <div id="jefe-caja" class="oculto"><span>LA MATRIZ</span><div class="barra"><i id="h-jefe"></i></div></div>
   </div>
   <div id="controles">
+    <button id="b-pantalla" hidden aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
     <button id="b-lab" title="Laboratorio (L): autómatas y red de Petri en vivo">🔬</button>
     <button id="b-pausa" title="Pausa (P)">⏸</button>
     <button id="b-sonido" title="Sonido (M)">🔊</button>
@@ -54,7 +55,7 @@
   </div>
 
   <canvas id="minimapa" aria-label="minimapa"></canvas>
-  <div id="bandeja" class="oculto"><button id="abrir-cartas" aria-expanded="false" aria-controls="m-cartas">Subir de nivel</button><div id="m-cartas"></div><div id="m-tecla">1 · 2 · 3 o clic</div></div>
+  <div id="bandeja" class="oculto"><div id="m-cartas"></div><div id="m-tecla">1 · 2 · 3 o clic</div></div>
   <div id="aviso-mejora"></div>
   <div id="fundido"></div>
   <div id="escenario-titulo"><small>NUEVO ESCENARIO</small><b></b><div id="nave-linea"></div></div>
@@ -80,6 +81,7 @@
       <div><b class="lima">Mejora</b><span>Tus armas disparan solas. Al subir de nivel eliges una mejora.</span></div>
     </div>
     <p id="giro-inicio">Gira tu celular para jugar en horizontal.</p>
+    <label id="opcion-pantalla" hidden><input id="pedir-pantalla" type="checkbox"> Pantalla completa al jugar</label>
     <button id="b-jugar" class="b-gran">▶ JUGAR</button>
     <p class="teclas" id="mejor"></p>
   </div>
