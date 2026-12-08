@@ -1,0 +1,15 @@
+{
+  "name": "orbita9-defensa-orbital",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ORBITA-9: defensa orbital 3D neón. Torretas modeladas como autómatas, energía como red de Petri, supervisor de Ramadge y Wonham.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": { "three": "^0.170.0" },
+  "devDependencies": { "vite": "^6.0.0" }
+}
