@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ORBITA-9 · Sobrevive en el espacio</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/ui/estilos.css">
@@ -32,7 +32,7 @@
   <div id="armas"></div>
   <div id="esquive"><div id="cargas"></div><span>ESPACIO · esquivar</span></div>
   <div id="joy" class="oculto"><div id="joy-base"><div id="joy-punta"></div></div></div>
-  <button id="b-esq-tactil" class="oculto">ESQUIVAR</button>
+  <button id="b-esq-tactil" class="oculto" aria-label="Esquivar">»</button>
 
   <div id="lab" class="oculto">
     <div class="titulo">LABORATORIO <small>la teoría detrás del juego</small></div>
@@ -54,7 +54,7 @@
   </div>
 
   <canvas id="minimapa" aria-label="minimapa"></canvas>
-  <div id="bandeja" class="oculto"><div id="m-cartas"></div><div id="m-tecla">1 · 2 · 3 o clic</div></div>
+  <div id="bandeja" class="oculto"><button id="abrir-cartas" aria-expanded="false" aria-controls="m-cartas">Subir de nivel</button><div id="m-cartas"></div><div id="m-tecla">1 · 2 · 3 o clic</div></div>
   <div id="aviso-mejora"></div>
   <div id="fundido"></div>
   <div id="escenario-titulo"><small>NUEVO ESCENARIO</small><b></b><div id="nave-linea"></div></div>
@@ -70,11 +70,16 @@
     <div class="sub">SOBREVIVE EN EL ESPACIO</div>
     <h1>ORBITA<span>-9</span></h1>
     <p class="lema">Pilota tu nave, recoge cristales, mejora tus armas y derrota a La Matriz.</p>
+    <fieldset id="modo"><legend>Elige tus controles</legend>
+      <label><input type="radio" name="modo" value="celular"> Celular</label>
+      <label><input type="radio" name="modo" value="computador"> Computador</label>
+    </fieldset>
     <div class="trio">
-      <div><b class="cian">Muévete</b><span>WASD o flechas.<br>En el celular, arrastra el dedo.</span></div>
-      <div><b class="mag">Esquiva</b><span>ESPACIO para dar un salto rápido. Eres invulnerable un instante.</span></div>
+      <div><b class="cian">Muévete</b><span><span class="indicacion-pc">WASD o flechas.</span><span class="indicacion-movil">Joystick izquierdo.</span></span></div>
+      <div><b class="mag">Esquiva</b><span><span class="indicacion-pc">Pulsa ESPACIO.</span><span class="indicacion-movil">Toca » con el pulgar derecho.</span> Eres invulnerable un instante.</span></div>
       <div><b class="lima">Mejora</b><span>Tus armas disparan solas. Al subir de nivel eliges una mejora.</span></div>
     </div>
+    <p id="giro-inicio">Gira tu celular para jugar en horizontal.</p>
     <button id="b-jugar" class="b-gran">▶ JUGAR</button>
     <p class="teclas" id="mejor"></p>
   </div>
@@ -86,8 +91,8 @@
   <div class="caja-titulo ayuda">
     <h2>Cómo se juega</h2>
     <ul>
-      <li><b>Moverte:</b> WASD o flechas.</li>
-      <li><b>Esquivar:</b> ESPACIO (tienes pocas cargas, se recuperan).</li>
+      <li><b>Moverte:</b> WASD, flechas o joystick izquierdo.</li>
+      <li><b>Esquivar:</b> botón » o ESPACIO (tienes pocas cargas, se recuperan).</li>
       <li><b>Atacar:</b> automático. Mejora tus armas al subir de nivel.</li>
       <li><b>Cristales:</b> recógelos para subir de nivel.</li>
       <li><b>Meta:</b> sobrevive 8 oleadas y destruye a La Matriz.</li>
@@ -97,6 +102,7 @@
   </div>
 </div>
 
+<div id="girar" role="status"><b>Gira tu celular</b><span>ORBITA-9 se juega en horizontal.</span></div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

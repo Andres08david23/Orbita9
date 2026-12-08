@@ -4,6 +4,16 @@ import { Hud } from './ui/Hud.js';
 import { Sonido } from './audio/Sonido.js';
 
 const $ = (id) => document.getElementById(id);
+const opcionesModo = document.querySelectorAll('input[name="modo"]');
+const retrato = matchMedia('(orientation: portrait)');
+function elegirModo(modo) {
+  document.documentElement.dataset.modo = modo;
+  for (const opcion of opcionesModo) opcion.checked = opcion.value === modo;
+  $('b-jugar').disabled = modo === 'celular' && retrato.matches;
+}
+elegirModo(matchMedia('(pointer: coarse)').matches ? 'celular' : 'computador');
+for (const opcion of opcionesModo) opcion.onchange = () => elegirModo(opcion.value);
+retrato.addEventListener('change', () => elegirModo(document.documentElement.dataset.modo));
 const sonido = new Sonido();
 let sim = new Simulacion({ semilla: (Date.now() % 100000) + 1 });
 let hud;
@@ -23,13 +33,13 @@ hud.alReiniciar = reiniciar;
 try { const m = Number(localStorage.getItem('orbita9-mejor') || 0); if (m) $('mejor').textContent = `Tu mejor puntaje: ${m}`; } catch { /* sin almacenamiento */ }
 
 let jugando = false;
-$('b-jugar').onclick = () => { sonido.iniciar(); $('titulo').classList.add('oculto'); $('hud').classList.remove('oculto'); jugando = true; };
+$('b-jugar').onclick = () => { hud.pista(''); sonido.iniciar(); $('titulo').classList.add('oculto'); $('hud').classList.remove('oculto'); jugando = true; };
 window.addEventListener('pointerdown', () => sonido.iniciar(), { once: true });
 
 let previo = performance.now();
 function bucle(ahora) {
   const dt = Math.min(0.1, (ahora - previo) / 1000); previo = ahora;
-  if (jugando) { hud.sim.avanzar(dt); hud.actualizar(dt); }
+  if (jugando) { hud.sim.avanzar(dt, hud.movil ? 0.25 : undefined); hud.actualizar(dt); }
   escena.actualizar(dt);
   requestAnimationFrame(bucle);
 }

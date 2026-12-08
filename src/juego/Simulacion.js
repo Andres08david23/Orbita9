@@ -689,10 +689,10 @@ export class Simulacion extends Emisor {
     this.gemas = sobrantes;
   }
 
-  avanzar(dt) {
+  avanzar(dt, ritmoMejora = SELECTOR.lentitud) {
     if (this.pausado) return;
     // durante la elección de mejora el combate sigue, pero más lento (se recupera suavemente al cerrar)
-    this.escalaTiempo += ((this.fase === 'mejora' ? SELECTOR.lentitud : 1) - this.escalaTiempo) * Math.min(1, dt * SELECTOR.suavidad);
+    this.escalaTiempo += ((this.fase === 'mejora' ? ritmoMejora : 1) - this.escalaTiempo) * Math.min(1, dt * SELECTOR.suavidad);
     this.acum += dt * this.velocidad * this.escalaTiempo;
     let n = 0;
     while (this.acum >= PASO && n++ < 240) { this.paso(PASO); this.acum -= PASO; }

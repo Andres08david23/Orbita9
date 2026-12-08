@@ -125,7 +125,6 @@ h2 { color:var(--cian); letter-spacing:4px; text-shadow:0 0 14px var(--cian); }
 /* minimapa: esquina inferior derecha; el registro de mensajes queda encima */
 #minimapa { position:absolute; right:14px; bottom:14px; width:clamp(120px,14vw,190px); height:clamp(120px,14vw,190px); border-radius:50%; box-shadow:0 0 10px rgba(255,43,214,.25); pointer-events:none !important; }
 #log { bottom:calc(clamp(120px,14vw,190px) + 24px) !important; }
-@media (pointer: coarse) { #minimapa { right:auto; left:14px; top:88px; bottom:auto; width:clamp(100px,22vw,150px); height:clamp(100px,22vw,150px); } #log { bottom:14px !important; } }
 
 /* ── selector de mejoras compacto (bandeja inferior; el juego sigue a cámara lenta) ── */
 #bandeja { position:absolute; left:50%; bottom:86px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:4px; pointer-events:none !important; animation:bandeja .28s ease-out; }
@@ -177,3 +176,57 @@ h2 { color:var(--cian); letter-spacing:4px; text-shadow:0 0 14px var(--cian); }
   .carta .nombre { font-size:13px; }
 }
 #aviso-mejora { transform:translateX(-50%); }
+
+#abrir-cartas, #girar { display:none; }
+@media (orientation:portrait) {
+  :where(html[data-modo="celular"]):has(#titulo.oculto) {
+  #girar { position:fixed; inset:0; z-index:30; background:#090b19; display:grid; align-content:center; justify-items:center; gap:10px; }
+  #girar b { color:var(--cian); font-size:24px; }
+}
+}
+@media (orientation:landscape) {
+  :where(html[data-modo="celular"]) {
+  #hud { --izq:max(12px,env(safe-area-inset-left)); --der:max(12px,env(safe-area-inset-right)); --pie:max(10px,env(safe-area-inset-bottom)); --alto:max(8px,env(safe-area-inset-top)); touch-action:none; }
+  #joy.oculto { display:block !important; left:var(--izq); bottom:var(--pie); width:34%; height:43%; touch-action:none; }
+  #joy-base { display:grid; place-items:center; width:72px; height:72px; margin:-36px; left:54px; top:calc(100% - 49px); pointer-events:none; background:rgba(11,22,38,.76); border:1px solid #52808e; }
+  #joy-punta { position:static; width:27px; height:27px; background:#80bcc3; box-shadow:none; }
+  #joy.activo #joy-base { border-color:#8debf2; }
+  #b-esq-tactil.oculto { display:block !important; width:55px; height:55px; right:calc(var(--der) + 17px); bottom:calc(var(--pie) + 20px); font-size:30px; line-height:1; touch-action:none; }
+  #esquive { left:auto; right:calc(var(--der) + 17px); width:55px; bottom:calc(var(--pie) + 79px); transform:none; pointer-events:none; }
+  #cargas { gap:3px; } #cargas i { height:4px; width:12px; }
+  #esquive span, #log, #m-tecla, #armas, #controles button:not(#b-pausa) { display:none; }
+  #minimapa { left:auto; right:var(--der); top:var(--alto); bottom:auto; width:clamp(60px,19vh,88px); height:clamp(60px,19vh,88px); }
+  #controles { top:var(--alto); right:calc(var(--der) + clamp(60px,19vh,88px) + 7px); z-index:8; }
+  #controles button { width:44px; height:44px; font-size:14px; }
+  .en-pausa #controles { flex-direction:column; background:#0b1021; gap:0; } .en-pausa #controles button:not(#b-pausa) { display:block; }
+  #b-pausa { order:-1; } #lab { right:calc(var(--der) + 140px); width:min(300px,50vw); z-index:7; background:#0a1020; }
+  #vida-caja { left:var(--izq); top:var(--alto); width:auto; padding:4px 7px; } #vida-caja b { font-size:15px; }
+  #vida-caja .nivel { font-size:9px !important; letter-spacing:0 !important; }
+  #centro { top:var(--alto); } #h-escenario { font-size:9px; letter-spacing:2px; } #h-oleada { font-size:15px; } #h-tiempo { font-size:10px; } #jefe-caja { width:140px; }
+  #bandeja { bottom:var(--pie); z-index:4; }
+  #abrir-cartas { display:block; pointer-events:auto; background:#161e30; color:#ddfbff; border:0; border-radius:6px; min-height:44px; padding:0 15px; font-size:13px; }
+  #bandeja:not(.desplegada) #m-cartas, #bandeja.desplegada #abrir-cartas { display:none; }
+  #m-cartas { max-width:54vw; } .carta { width:108px; min-height:46px; padding:5px 7px; }
+  .carta .cabecera { margin-bottom:2px; } .carta .ico { width:15px; height:15px; } .carta .nombre { font-size:11px; } .carta .ben { font-size:10px; }
+  .carta kbd, .carta .det { display:none !important; }
+  #pista { bottom:calc(var(--pie) + 68px); font-size:12px; }
+  #hud.en-pausa #bandeja { visibility:hidden; }
+  .pantalla { padding:8px; } .caja-titulo { margin:auto; padding:12px 18px; }
+  #titulo h1 { font-size:40px; } #titulo .lema { margin-bottom:8px; font-size:14px; }
+  #titulo .trio { grid-template-columns:repeat(3,1fr); gap:5px; margin-bottom:8px; }
+  #titulo .trio div { font-size:11px; padding:6px; } #titulo .trio b { font-size:12px; }
+  #titulo .teclas:empty { display:none; }
+}
+}
+#modo { border:0; margin:0 auto 12px; padding:0; }
+#modo legend { margin:0 auto 6px; font-size:13px; }
+#modo label { display:inline-flex; gap:4px; align-items:center; padding:8px 14px; background:#191b2b; border-radius:4px; cursor:pointer; }
+#modo input { accent-color:#40dace; }
+#modo label:has(:checked) { color:#9ef8ef; background:#16383e; }
+#giro-inicio, html[data-modo="celular"] .indicacion-pc, html[data-modo="computador"] .indicacion-movil { display:none; }
+@media (orientation:portrait) {
+  html[data-modo="celular"] #giro-inicio { display:block; color:#9ef8ef; }
+  #titulo .caja-titulo { margin:auto; padding:18px; }
+  #titulo h1 { font-size:clamp(32px,10vw,64px); }
+}
+#b-jugar:disabled { opacity:.45; }

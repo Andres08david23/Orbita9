@@ -23,13 +23,17 @@ export class Hud {
     this.vincular(sim);
   }
 
+  get movil() { return document.documentElement.dataset.modo === 'celular'; }
+
   vincular(sim) {
+    this.limpiarEntrada();
     this.sim = sim; if (this.mapa) this.mapa.vincular(sim); this.armasHtml = ''; this.cartasHtml = '';
+    $('hud').classList.remove('en-pausa');
     $('log').innerHTML = ''; this.bloqueo = false; clearTimeout(this.trBandeja); this.cerrarBandeja(true);
     for (const id of ['fundido', 'escenario-titulo', 'cuenta']) $(id).classList.remove('on');
     sim.on('log', (l) => this.linea(l));
     sim.on('cambio', (c) => this.alCambio(c));
-    this.pista('WASD para moverte · ESPACIO para esquivar · tus armas disparan solas', 7000);
+    if (!this.movil) this.pista('WASD para moverte · ESPACIO para esquivar · tus armas disparan solas', 7000);
     this.dibujar();
   }
 
@@ -37,7 +41,7 @@ export class Hud {
     $('b-lab').onclick = () => this.lab(); $('b-pausa').onclick = () => this.pausa();
     $('b-sonido').onclick = () => { $('b-sonido').textContent = this.sonido.alternar() ? '🔇' : '🔊'; };
     $('b-bloom').onclick = () => this.brillo(); $('b-ayuda').onclick = () => this.ayuda(true); $('b-cerrar-ayuda').onclick = () => this.ayuda(false);
-    $('b-esq-tactil').onpointerdown = (e) => { e.stopPropagation(); this.sim.pedirEsquive(); };
+    $('b-esq-tactil').onpointerdown = (e) => { e.preventDefault(); if (!this.sim.pausado && this.sim.activa) this.sim.pedirEsquive(); };
     const MOV = { w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0] };
     const actualizarEntrada = () => {
       if (this.joy) return;
@@ -57,27 +61,63 @@ export class Hud {
       else if (k === 'q') this.brillo(); else if (k === 'h') this.ayuda($('ayuda').classList.contains('oculto'));
     });
     window.addEventListener('keyup', (e) => { this.teclas.delete(e.key.toLowerCase()); actualizarEntrada(); });
-    window.addEventListener('blur', () => { this.teclas.clear(); if (!this.joy) this.sim.entrada = { x: 0, z: 0 }; });
-    // joystick táctil
-    const zona = document.getElementById('escena');
-    zona.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'touch' || this.joy || e.clientX > window.innerWidth * 0.6) return;
+    const zona = $('joy'), base = $('joy-base'), punta = $('joy-punta');
+    zona.addEventListener('pointerdown', e => {
+      if (this.joy || !this.movil || this.sim.pausado || !this.sim.activa) return;
+      e.preventDefault();
+      zona.setPointerCapture(e.pointerId);
+      const r = zona.getBoundingClientRect();
       this.joy = { id: e.pointerId, x: e.clientX, y: e.clientY };
-      const b = $('joy-base'); b.style.display = 'block'; b.style.left = `${e.clientX}px`; b.style.top = `${e.clientY}px`;
+      base.style.left = `${e.clientX - r.left}px`;
+      base.style.top = `${e.clientY - r.top}px`;
+      zona.classList.add('activo');
     });
-    zona.addEventListener('pointermove', (e) => {
-      if (!this.joy || e.pointerId !== this.joy.id) return;
-      const dx = e.clientX - this.joy.x, dy = e.clientY - this.joy.y, l = Math.hypot(dx, dy), m = Math.min(1, l / 55);
-      this.sim.entrada = l > 6 ? { x: (dx / l) * m, z: (dy / l) * m } : { x: 0, z: 0 };
-      $('joy-punta').style.transform = `translate(${(dx / (l || 1)) * Math.min(l, 50)}px, ${(dy / (l || 1)) * Math.min(l, 50)}px)`;
+    zona.addEventListener('pointermove', e => {
+      if (e.pointerId !== this.joy?.id) return;
+      const dx = e.clientX - this.joy.x, dy = e.clientY - this.joy.y;
+      const distancia = Math.hypot(dx, dy), escala = 1 / Math.max(29, distancia);
+      this.sim.entrada = distancia < 4 ? { x: 0, z: 0 } : { x: dx * escala, z: dy * escala };
+      punta.style.transform = `translate(${dx * escala * 22}px, ${dy * escala * 22}px)`;
     });
-    const fin = (e) => { if (this.joy && e.pointerId === this.joy.id) { this.joy = null; this.sim.entrada = { x: 0, z: 0 }; $('joy-base').style.display = 'none'; $('joy-punta').style.transform = ''; } };
-    zona.addEventListener('pointerup', fin); zona.addEventListener('pointercancel', fin);
-    if (matchMedia('(pointer: coarse)').matches) $('b-esq-tactil').classList.remove('oculto');
-    $('joy').style.pointerEvents = 'none';
+    for (const evento of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      zona.addEventListener(evento, e => { if (e.pointerId === this.joy?.id) this.limpiarEntrada(); });
+    }
+    const interrumpir = () => {
+      this.limpiarEntrada();
+      if (this.movil && !$('hud').classList.contains('oculto') && !this.sim.pausado) this.pausa();
+    };
+    window.addEventListener('blur', interrumpir);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) interrumpir(); });
+    matchMedia('(orientation: portrait)').addEventListener('change', e => {
+      if (e.matches && this.movil) interrumpir();
+    });
+    $('abrir-cartas').onclick = () => {
+      if (this.sim.pausado) return;
+      $('bandeja').classList.add('desplegada');
+      $('abrir-cartas').setAttribute('aria-expanded', 'true');
+      this.abiertaT = performance.now();
+    };
   }
 
-  pausa() { if (!this.sim.activa && !this.sim.pausado) return; this.sim.pausado = !this.sim.pausado; $('b-pausa').textContent = this.sim.pausado ? '▶' : '⏸'; this.pista(this.sim.pausado ? 'PAUSA — P para continuar' : ''); }
+  limpiarEntrada() {
+    const id = this.joy?.id, zona = $('joy');
+    this.joy = null;
+    if (id != null && zona.hasPointerCapture(id)) zona.releasePointerCapture(id);
+    zona.classList.remove('activo');
+    $('joy-base').style.left = $('joy-base').style.top = $('joy-punta').style.transform = '';
+    this.teclas.clear();
+    this.sim.entrada = { x: 0, z: 0 };
+  }
+
+  pausa() {
+    if (!this.sim.activa && this.sim.fase !== 'transicion' && !this.sim.pausado) return;
+    this.limpiarEntrada();
+    this.sim.pausado = !this.sim.pausado;
+    $('hud').classList.toggle('en-pausa', this.sim.pausado);
+    if (!this.sim.pausado && this.movil) $('lab').classList.add('oculto');
+    $('b-pausa').textContent = this.sim.pausado ? '▶' : '⏸';
+    this.pista(this.sim.pausado ? (this.movil ? 'Pausa · toca ▶ para continuar' : 'PAUSA — P para continuar') : '');
+  }
   lab() { $('lab').classList.toggle('oculto'); }
   brillo() { this.escena.setBloom(!this.escena.bloomActivo); $('b-bloom').style.opacity = this.escena.bloomActivo ? 1 : 0.45; }
   ayuda(v) { $('ayuda').classList.toggle('oculto', !v); }
@@ -95,6 +135,7 @@ export class Hud {
 
   alCambio(c) {
     const t = c.tipo;
+    if (['derrota', 'victoria', 'transicion', 'escenario'].includes(t)) this.limpiarEntrada();
     if (t === 'opciones') { clearTimeout(this.trBandeja); this.trBandeja = setTimeout(() => this.mostrarMejoras(), this.bloqueo ? 280 : 0); }
     else if (t === 'mejora') { this.marcar(c.id); this.avisar(c.opcion); this.bloqueo = true; }
     else if (t === 'sigue') { clearTimeout(this.trBandeja); this.trBandeja = setTimeout(() => this.cerrarBandeja(), this.bloqueo ? 280 : 0); }
@@ -115,7 +156,7 @@ export class Hud {
 
   // ── selector de mejoras ─────────────────────────────────────────────────────────────────────
   elegir(id) {
-    if (this.bloqueo || !this.sim.eligiendo) return;
+    if (this.sim.pausado || this.bloqueo || !this.sim.eligiendo) return;
     if (performance.now() - (this.abiertaT || 0) < SELECTOR.guardia * 1000) return; // evita elecciones accidentales al abrirse
     this.sim.elegirMejora(id);
   }
@@ -136,6 +177,9 @@ export class Hud {
     const s = this.sim;
     if (!s.eligiendo) return;
     clearTimeout(this.trSale); // si la bandeja anterior se estaba cerrando, que no esconda la nueva
+    $('bandeja').classList.remove('desplegada');
+    $('abrir-cartas').setAttribute('aria-expanded', 'false');
+    $('abrir-cartas').textContent = s.fase === 'transicion' ? 'Elegir herencia' : 'Subir de nivel';
     this.sonido.tocar('nivel'); this.pista('');
     const cont = $('m-cartas'), esc = (t) => String(t).replace(/</g, '&lt;');
     cont.innerHTML = s.opciones.map((o, i) => `

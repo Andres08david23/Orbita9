@@ -30,7 +30,7 @@ export class Escena {
     this.cont = contenedor; this.cb = cb; this.t = 0; this.sacudida = 0; this.zoom = 1;
     this.efimeros = []; this.jefes = new Map(); this.orbs = [];
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1 : 1.5));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.setClearColor(FONDO);
     this.cont.appendChild(this.renderer.domElement);
