@@ -182,7 +182,27 @@ export class Hud {
         ${o.nota ? `<span class="nota">${esc(o.nota)}</span>` : ''}
         <span class="det">${esc(o.detalle || o.desc || '')}</span>
       </button>`).join('');
-    cont.querySelectorAll('.carta').forEach((c) => { c.onclick = () => this.elegir(c.dataset.id); });
+    cont.querySelectorAll('.carta').forEach(carta => {
+      let dedo = null;
+      carta.onpointerdown = e => {
+        if (this.movil && e.pointerType === 'touch' && dedo === null) {
+          dedo = e.pointerId;
+          carta.setPointerCapture(dedo);
+        }
+      };
+      carta.onpointerup = e => {
+        if (e.pointerId !== dedo) return;
+        dedo = null;
+        if (carta.contains(document.elementFromPoint(e.clientX, e.clientY))) this.elegir(carta.dataset.id);
+      };
+      carta.onpointercancel = carta.onlostpointercapture = e => {
+        if (e.pointerId === dedo) dedo = null;
+      };
+      carta.onclick = e => {
+        if (this.movil && (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents)) return;
+        this.elegir(carta.dataset.id);
+      };
+    });
     const b = $('bandeja'); b.classList.remove('oculto', 'sale'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
     this.bloqueo = false; this.abiertaT = performance.now();
   }
