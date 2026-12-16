@@ -233,3 +233,13 @@ h2 { color:var(--cian); letter-spacing:4px; text-shadow:0 0 14px var(--cian); }
 #opcion-pantalla[hidden], #controles button[hidden], html[data-modo="computador"] #opcion-pantalla, html[data-modo="computador"] #b-pantalla { display:none !important; }
 
 html[data-modo="celular"] #escena canvas { touch-action:none; }
+#titulo,#fin{overflow:auto;align-items:safe center}
+.piloto,.acciones,.panel-top{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.piloto input,#panel button,.acciones button,.acciones a,.fin-botones .clasificacion{font:inherit;color:#e7f7ff;border:1px solid #3c6079;background:#122037;border-radius:7px;padding:8px 12px}
+.acciones{margin:10px auto}.acciones a{text-decoration:none}
+#panel{background:#10172b;color:#edf6ff;border:1px solid #3d6681;border-radius:14px;padding:20px;width:min(440px,88vw);max-height:88dvh;overflow:auto}
+#panel::backdrop{background:#020411cf}.panel-top{justify-content:space-between}.panel-top small{letter-spacing:.18em;color:#79f6ec}
+#panel h2{font-size:24px;margin:12px 0}#contenido p{line-height:1.45}
+#pista-demo{height:68px;background:linear-gradient(90deg,#122438,#213354);position:relative;overflow:hidden;border-radius:8px;touch-action:none}
+#mini-nave{position:absolute;left:16%;top:23px;color:#76fcff;font-size:22px;transition:left .2s,top .2s}
+#panel table{width:100%;border-collapse:collapse}#panel th,#panel td{padding:7px;text-align:left;border-bottom:1px solid #354458}

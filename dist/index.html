@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ORBITA-9 · Sobrevive en el espacio</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DGw9AWYX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D7tPl3IK.css">
+  <script type="module" crossorigin src="./assets/index-CTU3Q5lB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-cEdVOM.css">
 </head>
 <body>
 <div id="escena"></div>
@@ -76,11 +76,8 @@
       <label><input type="radio" name="modo" value="celular"> Celular</label>
       <label><input type="radio" name="modo" value="computador"> Computador</label>
     </fieldset>
-    <div class="trio">
-      <div><b class="cian">Muévete</b><span><span class="indicacion-pc">WASD o flechas.</span><span class="indicacion-movil">Joystick izquierdo. Junta dos dedos sobre el campo para ver más mapa.</span></span></div>
-      <div><b class="mag">Esquiva</b><span><span class="indicacion-pc">Pulsa ESPACIO.</span><span class="indicacion-movil">Toca » con el pulgar derecho.</span> Eres invulnerable un instante.</span></div>
-      <div><b class="lima">Mejora</b><span>Tus armas disparan solas. Al subir de nivel eliges una mejora.</span></div>
-    </div>
+    <label class="piloto">Nombre del piloto <input id="alias" autocomplete="off" maxlength="20" placeholder="Tu apodo" required></label>
+    <div class="acciones"><button id="tutorial">Cómo jugar</button><button id="tabla">Ranking global</button><a href="./Manual_Orbita9.pdf" target="_blank">Manual PDF</a></div>
     <p id="giro-inicio">Gira tu celular para jugar en horizontal.</p>
     <label id="opcion-pantalla" hidden><input id="pedir-pantalla" type="checkbox"> Pantalla completa al jugar</label>
     <button id="b-jugar" class="b-gran">▶ JUGAR</button>
@@ -88,6 +85,7 @@
   </div>
 </div>
 
+<dialog id="panel"><div class="panel-top"><small>ÓRBITA 9</small><button id="cerrar">Cerrar</button></div><h2 id="tema"></h2><div id="contenido"></div></dialog>
 <div id="fin" class="pantalla oculto"></div>
 
 <div id="ayuda" class="pantalla oculto">

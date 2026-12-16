@@ -1,3 +1,4 @@
+import { iniciarPiloto, aceptarNombre } from './ui/Pilotos.js';
 import { Simulacion } from './juego/Simulacion.js';
 import { Escena } from './escena/Escena.js';
 import { Hud } from './ui/Hud.js';
@@ -32,6 +33,7 @@ hud.alReiniciar = reiniciar;
 
 try { const m = Number(localStorage.getItem('orbita9-mejor') || 0); if (m) $('mejor').textContent = `Tu mejor puntaje: ${m}`; } catch { /* sin almacenamiento */ }
 
+iniciarPiloto();
 let jugando = false;
 const raiz = document.documentElement;
 const admitePantalla = document.fullscreenEnabled && typeof raiz.requestFullscreen === 'function';
@@ -51,6 +53,7 @@ document.addEventListener('fullscreenchange', () => {
   $('b-pantalla').title = etiqueta;
 });
 $('b-jugar').onclick = () => {
+  if (!aceptarNombre()) return;
   hud.pista('');
   if (hud.movil) {
     if (admitePantalla && $('pedir-pantalla').checked && !document.fullscreenElement) cambiarPantalla();

@@ -1,3 +1,4 @@
+import { registrarFinal } from './Pilotos.js';
 // HUD en HTML y entrada del jugador: lee la simulación y le manda órdenes; no contiene reglas del juego.
 import { ARMAS, OLEADAS } from '../juego/config.js';
 import { NAVE } from '../sed/modelos.js';
@@ -50,7 +51,7 @@ export class Hud {
       const l = Math.hypot(x, z) || 1; this.sim.entrada = { x: x / l, z: z / l };
     };
     window.addEventListener('keydown', (e) => {
-      if (!$('titulo').classList.contains('oculto')) return;
+      if (!$('titulo').classList.contains('oculto') || document.querySelector('dialog[open]')) return;
       const k = e.key.toLowerCase();
       if (MOV[k] || k === ' ') e.preventDefault();
       if (e.repeat) return;
@@ -249,6 +250,7 @@ export class Hud {
       <p class="nota">Escenarios superados: ${inf.escenarios} · Bajas: ${inf.bajas.dron} centinelas · ${inf.bajas.enjambre} avispas · ${inf.bajas.asteroide} bastiones · ${inf.bajas.interceptor} orbes · ${inf.bajas.nodriza} matrices · ${otros(inf.bajas)} otros (minas, jefes y criaturas de otros mapas)</p>
       <table class="fin-tabla"><tr><th>Oleada</th><th>Bajas</th><th>Daño recibido</th></tr>${filas}</table>
       <div class="fin-botones"><button id="f-jugar" class="b-gran">↻ JUGAR DE NUEVO</button><button id="f-json">⬇ Informe (JSON)</button></div></div>`;
+    registrarFinal(inf.puntos, p.querySelector('.fin-botones'));
     $('f-jugar').onclick = () => this.alReiniciar && this.alReiniciar();
     $('f-json').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(inf, null, 2)], { type: 'application/json' })); a.download = 'informe-orbita9.json'; a.click(); };
   }
