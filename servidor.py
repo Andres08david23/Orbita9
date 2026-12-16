@@ -26,6 +26,10 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if urlsplit(self.path).path == "/api/pilotos":
+            with sqlite3.connect(DB) as db:
+                total = db.execute("SELECT COUNT(*) FROM pilotos").fetchone()[0]
+            return self.reply(200, {"total": total})
         if urlsplit(self.path).path != "/api/ranking":
             return super().do_GET()
         with sqlite3.connect(DB) as db:
@@ -33,7 +37,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.reply(200, [{"nombre": n, "puntos": p} for n, p in rows])
 
     def do_POST(self):
-        if self.path != "/api/ranking":
+        if self.path not in ("/api/pilotos", "/api/ranking"):
             return self.reply(404, {})
         try:
             size = int(self.headers.get("Content-Length", "0"))
@@ -41,12 +45,17 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError()
             data = json.loads(self.rfile.read(size))
             name = unicodedata.normalize("NFC", data["nombre"].strip())
-            points = data["puntos"]
+            points = data["puntos"] if self.path == "/api/ranking" else 0
             if not re.fullmatch(r"[\w .-]{1,20}", name) or type(points) is not int or not 0 <= points <= 2147483647:
                 raise ValueError()
         except (ValueError, TypeError, AttributeError, KeyError):
             return self.reply(400, {})
         with sqlite3.connect(DB) as db:
+            if self.path == "/api/pilotos":
+                db.execute("INSERT OR IGNORE INTO pilotos VALUES (?)", (name.casefold(),))
+                total = db.execute("SELECT COUNT(*) FROM pilotos").fetchone()[0]
+                db.commit()
+                return self.reply(200, {"total": total})
             db.execute("""INSERT INTO ranking VALUES (?, ?, ?) ON CONFLICT(clave)
                           DO UPDATE SET puntos=excluded.puntos WHERE excluded.puntos > ranking.puntos""",
                        (name.casefold(), name, points))
@@ -56,6 +65,8 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     with sqlite3.connect(DB) as db:
         db.execute("CREATE TABLE IF NOT EXISTS ranking (clave TEXT PRIMARY KEY, nombre TEXT, puntos INTEGER)")
+        db.execute("CREATE TABLE IF NOT EXISTS pilotos (clave TEXT PRIMARY KEY)")
+        db.execute("INSERT OR IGNORE INTO pilotos SELECT clave FROM ranking")
     port = int(os.environ.get("PORT", "8000"))
     server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
     print(f"Órbita 9 disponible en http://localhost:{port}", flush=True)

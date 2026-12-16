@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ORBITA-9 · Sobrevive en el espacio</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-CTU3Q5lB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B-cEdVOM.css">
+  <script type="module" crossorigin src="./assets/index-smKDM3rj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DOv0vuf_.css">
 </head>
 <body>
 <div id="escena"></div>
@@ -77,7 +77,7 @@
       <label><input type="radio" name="modo" value="computador"> Computador</label>
     </fieldset>
     <label class="piloto">Nombre del piloto <input id="alias" autocomplete="off" maxlength="20" placeholder="Tu apodo" required></label>
-    <div class="acciones"><button id="tutorial">Cómo jugar</button><button id="tabla">Ranking global</button><a href="./Manual_Orbita9.pdf" target="_blank">Manual PDF</a></div>
+    <div class="acciones"><button id="tutorial">Cómo jugar</button><button id="tabla">Ranking global</button><button id="historia">Historia</button></div>
     <p id="giro-inicio">Gira tu celular para jugar en horizontal.</p>
     <label id="opcion-pantalla" hidden><input id="pedir-pantalla" type="checkbox"> Pantalla completa al jugar</label>
     <button id="b-jugar" class="b-gran">▶ JUGAR</button>
@@ -85,7 +85,8 @@
   </div>
 </div>
 
-<dialog id="panel"><div class="panel-top"><small>ÓRBITA 9</small><button id="cerrar">Cerrar</button></div><h2 id="tema"></h2><div id="contenido"></div></dialog>
+<aside id="pilotos-total" title="Apodos distintos que han iniciado una partida">Pilotos · …</aside>
+<dialog id="panel" aria-labelledby="tema"><div class="panel-top"><small>ÓRBITA 9</small><button id="cerrar">Cerrar</button></div><h2 id="tema"></h2><div id="contenido"></div></dialog>
 <div id="fin" class="pantalla oculto"></div>
 
 <div id="ayuda" class="pantalla oculto">

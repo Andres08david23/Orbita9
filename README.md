@@ -1,3 +1,20 @@
+# Órbita 9 · La última señal
+
+## Jugar en clase
+Con Python 3, abre INICIAR_WINDOWS.bat o ejecuta python servidor.py. Abre http://localhost:8000. Los demás dispositivos de la misma red deben usar la IPv4 del computador anfitrión en lugar de localhost. Conserva puntajes.sqlite3 al actualizar para mantener el ranking.
+
+## Actualizar en Netlify
+Usa ORBITA9 como raíz del proyecto. Incluye la carpeta netlify, netlify.toml, src y los archivos de npm. Conecta el proyecto al sitio existente por Git o, con Netlify CLI instalada, ejecuta desde ORBITA9:
+
+    npm ci
+    netlify link
+    netlify deploy --build --prod
+
+Elige tu sitio existente al vincularlo. El build instala las dependencias de las funciones. Las rutas /api/pilotos y /api/ranking usan Netlify Blobs del sitio. Arrastrar solo dist publica la parte visual. El contador y el ranking compartidos necesitan las funciones. El servidor local y Netlify tienen bases independientes.
+
+## Cómo cuenta los ingresos
+El contador suma apodos distintos que han iniciado una partida. Reintentar o repetir el apodo con otras mayúsculas conserva el total. Se actualiza al jugar y cada minuto mientras la página está visible.
+
 # ORBITA-9 · Sobrevive en el espacio
 
 Juego 3D de supervivencia estilo arcade (Three.js + Vite). Pilotas una nave neón, tus armas disparan solas, recoges cristales para subir de nivel y eliges mejoras. Sobrevive 8 oleadas y derrota a La Matriz (la nave nodriza).

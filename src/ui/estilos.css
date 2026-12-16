@@ -243,3 +243,21 @@ html[data-modo="celular"] #escena canvas { touch-action:none; }
 #pista-demo{height:68px;background:linear-gradient(90deg,#122438,#213354);position:relative;overflow:hidden;border-radius:8px;touch-action:none}
 #mini-nave{position:absolute;left:16%;top:23px;color:#76fcff;font-size:22px;transition:left .2s,top .2s}
 #panel table{width:100%;border-collapse:collapse}#panel th,#panel td{padding:7px;text-align:left;border-bottom:1px solid #354458}
+#panel:has(.temas),#panel:has(.senal){width:min(650px,90vw);box-sizing:border-box}
+.senal{display:block;width:100%;aspect-ratio:2.6;object-fit:cover;border-radius:8px}
+#panel blockquote{margin:14px 0;padding-left:13px;border-left:3px solid #56d9e3;color:#a7f3f4;font-style:italic;line-height:1.45}
+.temas{display:flex;gap:5px;margin:8px 0 14px}.temas button[aria-pressed=true],#panel .ejemplo-cartas [aria-pressed=true]{border-color:#5eeee2;background:#1c3946}
+.mandos{display:grid;grid-template-columns:minmax(90px,25%) 1fr;align-items:center;gap:6px 14px}.mandos>div{text-align:center}.mandos p{margin:6px 0}.mandos kbd,.ejemplo-cartas kbd{display:inline-block;padding:3px 6px;margin:2px;color:#d8f4fa;border:1px solid #486077;border-bottom-width:3px;border-radius:4px;background:#192337}
+.stick{display:inline-grid;place-items:center;width:40px;height:40px;border:2px solid #76cccc;border-radius:50%;color:#9cd3db}.cristal{color:#a2efff;font-size:28px}
+.practicar{margin-top:12px}.ejemplo-cartas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#panel .ejemplo-cartas .carta{width:100%;border-top:2px solid var(--c);padding:8px;min-width:0}
+#panel .ejemplo-cartas .ben,#panel .ejemplo-cartas kbd{display:inline-block!important}.seleccion{color:#a8eded;font-size:14px}
+.arsenal,.inventario{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ficha h3,.vista-guia h3{margin:10px 0 4px}.ficha p,.inventario small{font-size:13px;color:#c4d2e1}.inventario>div{display:flex;gap:10px;border-top:1px solid #354457;padding-top:8px}.inventario i{width:23px;height:23px;flex:none;color:#83e4da}.inventario small{display:block;line-height:1.4}
+.radar{position:relative;height:76px;isolation:isolate;overflow:hidden;border-radius:7px;background:radial-gradient(ellipse at center,#162e44,#090f20);color:var(--tinta)}.radar>*{position:absolute}.navecita{left:46%;top:40%;width:19px;height:15px;background:#b6f9ff;clip-path:polygon(100% 50%,0 0,18% 50%,0 100%);z-index:2}
+.blanco{width:7px;height:7px;background:#ff7387;transform:rotate(45deg)}.b1{left:70%;top:45%}.b2{left:62%;top:61%}.b3{left:84%;top:45%}
+.tiro,.haz{height:3px;top:47%;left:53%;background:currentColor;box-shadow:0 0 8px currentColor}.tiro{width:12%;animation:guiaTiro 1.2s infinite}.haz{width:44%;animation:guiaHaz 1.8s infinite}
+.onda,.giro{left:calc(46% + 9px);top:calc(40% + 7px);width:58px;height:58px;margin:-29px;border:2px solid currentColor;border-radius:50%;box-sizing:border-box}.onda{animation:guiaOnda 1.8s infinite}.giro{border:1px solid #567331;animation:guiaGiro 3s linear infinite}.giro b{position:absolute;top:24px;width:8px;height:8px;background:currentColor;border-radius:50%}.giro b:last-child{right:0}
+.expulsa{animation:guiaEmpuje 1.8s infinite}.e1{left:65%;top:40%;--dx:12px;--dy:-5px}.e2{left:33%;top:64%;--dx:-12px;--dy:7px}.e3{left:43%;top:19%;--dx:-5px;--dy:-9px}
+@keyframes guiaEmpuje{60%,90%{transform:translate(var(--dx),var(--dy)) rotate(45deg)}}@keyframes guiaOnda{from{transform:scale(.15);opacity:1}to{transform:scale(1.2);opacity:.15}}@keyframes guiaTiro{from{transform:translateX(-10px)}to{transform:translateX(20px);opacity:.2}}@keyframes guiaHaz{0%,65%{opacity:.15}70%,90%{opacity:1}}@keyframes guiaGiro{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.radar *{animation:none!important}}
+#pilotos-total{position:fixed;bottom:max(4px,env(safe-area-inset-bottom));left:max(6px,env(safe-area-inset-left));z-index:12;pointer-events:none;padding:2px 6px;background:#07101cd6;color:#a2c8d0;font:11px/1.35 system-ui;border-radius:4px}
+@media(max-width:480px){.inventario{grid-template-columns:1fr}.temas button{flex:1}.arsenal{gap:8px}}

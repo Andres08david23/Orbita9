@@ -1,3 +1,4 @@
+import { contador } from './ui/Contador.js';
 import { iniciarPiloto, aceptarNombre } from './ui/Pilotos.js';
 import { Simulacion } from './juego/Simulacion.js';
 import { Escena } from './escena/Escena.js';
@@ -34,6 +35,7 @@ hud.alReiniciar = reiniciar;
 try { const m = Number(localStorage.getItem('orbita9-mejor') || 0); if (m) $('mejor').textContent = `Tu mejor puntaje: ${m}`; } catch { /* sin almacenamiento */ }
 
 iniciarPiloto();
+const registrarEntrada = contador();
 let jugando = false;
 const raiz = document.documentElement;
 const admitePantalla = document.fullscreenEnabled && typeof raiz.requestFullscreen === 'function';
@@ -64,6 +66,7 @@ $('b-jugar').onclick = () => {
   $('titulo').classList.add('oculto');
   $('hud').classList.remove('oculto');
   jugando = true;
+  registrarEntrada($('alias').value);
 };
 window.addEventListener('pointerdown', () => sonido.iniciar(), { once: true });
 

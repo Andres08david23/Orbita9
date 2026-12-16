@@ -1,3 +1,4 @@
+import { guia, historia } from './Guia.js';
 const id = key => document.getElementById(key);
 let piloto = '';
 let alTeclado;
@@ -49,7 +50,7 @@ function tutorial(paso = 0) {
   siguiente.disabled = true;
   function completar(texto) { aviso.textContent = texto; siguiente.disabled = false; }
   if (paso === 2) {
-    for (const opcion of ['Potencia', 'Escudo', 'Velocidad']) {
+    for (const opcion of ['Potencia', 'Imán', 'Motores']) {
       const b = boton(opcion, zona, () => completar('Mejora de práctica elegida: ' + opcion + '.'));
       zona.insertBefore(b, aviso);
     }
@@ -120,7 +121,8 @@ export function iniciarPiloto() {
   try { id('alias').value = localStorage.getItem('orbita9-piloto') || ''; } catch {}
   id('alias').oninput = () => id('alias').setCustomValidity('');
   id('tabla').onclick = ranking;
-  id('tutorial').onclick = () => tutorial();
+  id('tutorial').onclick = () => guia(panel('Cómo jugar'), () => tutorial());
+  id('historia').onclick = () => historia(panel('La última señal'));
   id('cerrar').onclick = () => id('panel').close();
   id('panel').addEventListener('keydown', e => alTeclado?.(e));
 }
