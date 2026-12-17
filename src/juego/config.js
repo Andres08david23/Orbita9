@@ -10,7 +10,7 @@ export const ARMAS = {
   laser: { id: 'laser', nombre: 'Láser', css: '#00f0ff', icono: '⚡', desc: 'Dispara solo al enemigo más cercano.' },
   pulso: { id: 'pulso', nombre: 'Pulso', css: '#ff2bd6', icono: '◎', desc: 'Onda alrededor de ti que empuja y daña.' },
   orbitas: { id: 'orbitas', nombre: 'Órbitas', css: '#c6ff00', icono: '✦', desc: 'Esferas que giran y golpean al contacto.' },
-  repulsor: { id: 'repulsor', nombre: 'Repulsor', css: '#4de8ff', icono: '◍', desc: 'Con 8 enemigos a 18 unidades o menos, lanza una onda. Cerca golpea por 6 y empuja más fuerte.' },
+  repulsor: { id: 'repulsor', maxNivel: 1, nombre: 'Repulsor', css: '#4de8ff', icono: '◍', desc: 'Con 8 enemigos a 18 unidades o menos, descarga una onda de hasta 8 de daño. Recarga fija de 5 minutos de combate. Nivel único.' },
   riel: { id: 'riel', nombre: 'Riel', css: '#ffd400', icono: '➤', desc: 'Disparo que atraviesa a todos en línea.' },
 };
 export const MAX_NIVEL_ARMA = 5;
@@ -20,7 +20,7 @@ export const statsArma = {
   laser: (n, m) => ({ cada: 0.55 / (1 + 0.14 * (n - 1)) / m.cadencia, balas: 1 + Math.floor((n - 1) / 2), dano: (9 + 3 * (n - 1)) * m.dano, vel: 34, rango: 24 }),
   pulso: (n, m) => ({ cada: Math.max(1.4, 3.2 - 0.35 * (n - 1)) / m.cadencia, radio: 5.5 + 0.9 * (n - 1), dano: (12 + 5 * (n - 1)) * m.dano, empuje: 4 + n }),
   orbitas: (n, m) => ({ cantidad: n + 1, radio: 4.2 + 0.2 * n, vel: 2.6 + 0.15 * n, dano: (7 + 2.5 * (n - 1)) * m.dano, golpe: 0.45 }),
-  repulsor: (n, m) => ({ cada: (6.5 - 0.6 * (n - 1)) / m.cadencia, radio: 18 + 1.5 * (n - 1), minimo: Math.max(5, 9 - n), dano: 6 + 2 * (n - 1), empuje: 5 + 1.2 * n }),
+  repulsor: () => ({ cada: 300, radio: 18, minimo: 8, dano: 8, empuje: 6.2 }),
   riel: (n, m) => ({ cada: Math.max(1.5, 3.4 - 0.4 * (n - 1)) / m.cadencia, dano: (45 + 18 * (n - 1)) * m.dano, ancho: 1.3, largo: 40 }),
 };
 

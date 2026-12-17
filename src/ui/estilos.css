@@ -261,3 +261,6 @@ html[data-modo="celular"] #escena canvas { touch-action:none; }
 @media(prefers-reduced-motion:reduce){.radar *{animation:none!important}}
 #pilotos-total{position:fixed;bottom:max(4px,env(safe-area-inset-bottom));left:max(6px,env(safe-area-inset-left));z-index:12;pointer-events:none;padding:2px 6px;background:#07101cd6;color:#a2c8d0;font:11px/1.35 system-ui;border-radius:4px}
 @media(max-width:480px){.inventario{grid-template-columns:1fr}.temas button{flex:1}.arsenal{gap:8px}}
+#panel:has(.senal) h3{margin:22px 0 4px;color:#9ff2ec}
+#panel:has(.senal) summary{cursor:pointer;color:#b6cbe3;text-decoration:underline;text-underline-offset:3px}
+.archivo-enemigos{display:block;margin-top:9px;width:100%;height:auto;border-radius:6px}

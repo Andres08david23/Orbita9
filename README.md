@@ -1,3 +1,8 @@
+## Publicar el ranking en el proyecto existente de Vercel
+1. En el Marketplace de Vercel, conecta Upstash for Redis a tu proyecto orbita9 y selecciona Production. El servidor acepta KV_REST_API_URL y KV_REST_API_TOKEN, o UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN. Usa el token de escritura.
+2. Sube el contenido de esta carpeta al repositorio conectado al proyecto. La raíz de compilación debe contener api, backend, package.json y vercel.json. Si publicas desde la terminal, vincula esta carpeta al proyecto existente con vercel link y publica con vercel --prod.
+3. Tras desplegar, abre /api/ranking: debe mostrar [] si la tabla está vacía. /api/pilotos devuelve el total. Termina una partida para que aparezca el primer puntaje.
+
 # Órbita 9 · La última señal
 
 ## Jugar en clase

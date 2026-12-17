@@ -272,7 +272,8 @@ export class Hud {
     const jf = $('jefe-caja'); jf.classList.toggle('oculto', !s.jefe);
     if (s.jefe) { const nm = jf.firstElementChild, tx = (s.jefe.def.nombre || 'JEFE').toUpperCase(); if (nm.textContent !== tx) nm.textContent = tx; }
     if (s.jefe) $('h-jefe').style.width = `${Math.max(0, (s.jefe.hp / s.jefe.hpMax) * 100)}%`;
-    const armas = Object.entries(j.armas).map(([k, n]) => `<div class="arma" style="--c:${ARMAS[k].css}"><b>${ARMAS[k].icono}</b><small>${ARMAS[k].nombre} ${n}</small></div>`).join('');
+    const cargaRepulsor = j.cd.repulsor > 0.2 ? fmt(Math.ceil(j.cd.repulsor)) : 'listo';
+    const armas = Object.entries(j.armas).map(([k, n]) => `<div class="arma" style="--c:${ARMAS[k].css}"><b>${ARMAS[k].icono}</b><small>${ARMAS[k].nombre} ${k === 'repulsor' ? cargaRepulsor : n}</small></div>`).join('');
     if (armas !== this.armasHtml) { $('armas').innerHTML = armas; this.armasHtml = armas; }
     const e = s.energia();
     const cargas = Array.from({ length: e.maximo }, (_, i) => `<i class="${i < e.cargas ? 'on' : 'rec'}"></i>`).join('');

@@ -4,13 +4,23 @@ import { ARMAS } from '../juego/config.js';
 export function historia(zona) {
   zona.innerHTML = `<img class="senal" src="./rele.webp" alt="Centella se acerca a la antena de una estación orbital a oscuras.">
     <blockquote>«Centella, ¿me copias? Las luces de la estación siguen encendidas. Aquí todavía hay gente».</blockquote>
-    <p>Hacía nueve días que la radio solo devolvía estática. Ahora una voz humana llega desde la Estación Abandonada, al otro lado del Cinturón de Obsidiana. La Matriz vigila la salida del Nexo Digital y sus centinelas ya han detectado tu nave.</p>
-    <p>Enciendes el láser. Los cristales que alimentan a esos drones también sirven para mejorar tu equipo. Si consigues abrirte paso, tal vez la próxima voz que oigan en la estación sea la tuya.</p>`;
+    <p>Nueve días llevaba la radio en silencio. Reconoces a quien habla por un ruido de fondo: el golpecito doble que da tu hermana al micrófono para comprobar si funciona. En el monitor, el mensaje vuelve a empezar. Lleva horas repitiéndose. Coges el mapa de servicio que ella dejó en la cabina de Centella y buscas una entrada a la estación.</p>
+    <h3>Nexo Digital</h3>
+    <p>Antes, las luces rojas del Nexo guiaban a los cargueros hasta el muelle. Hoy se desprenden de las balizas y vienen hacia ti. Son Centinelas. Detrás llegan las Avispas y, entre dos Bastiones, distingues los cuatro cañones de La Matriz. El primer Centinela que derribas deja un cristal suspendido frente al parabrisas. El colector lo atrae y el indicador del láser sube una raya. Ya sabes cómo alimentar la nave hasta el cinturón.</p>
+    <details><summary>Ver los enemigos del Nexo</summary><img loading="lazy" class="archivo-enemigos" src="./enjambre.webp" alt="Diseños de Centinela, Avispa, Bastión, Orbe y La Matriz"></details>
+    <h3>Cinturón de Obsidiana</h3>
+    <p>El atajo de tu hermana pasa entre dos viejas explotaciones mineras. Los Perforadores siguen abriendo galerías aunque hace años que nadie recoge la roca. Una medusa gravitacional te arrastra hacia una hilera de minas y, al corregir el rumbo, ves que el asteroide de enfrente se ha movido. El Coloso abre sus placas. Por la grieta de su pecho alcanzas a ver, al otro lado, las luces del muelle.</p>
+    <details><summary>Ver los enemigos del cinturón</summary><img loading="lazy" class="archivo-enemigos" src="./obsidiana.webp" alt="Máquinas mineras y Coloso de Obsidiana"></details>
+    <h3>Estación Abandonada</h3>
+    <p>Un dron de mantenimiento suelda por dentro la puerta de evacuación. Otro vuelve a sellar la misma junta. Desde que el Guardián recibió la orden de cuarentena, hasta las máquinas de rescate trabajan para mantener encerrada a la tripulación. Pulsas dos veces el micrófono. Esta vez tu hermana interrumpe la grabación: «Te oigo. La orden viene de fuera».</p>
+    <details><summary>Ver las máquinas de la estación</summary><img loading="lazy" class="archivo-enemigos" src="./estacion.webp" alt="Drones, torreta, carguero, araña de cables, escudero y Guardián de la Estación"></details>
+    <h3>Núcleo del Enjambre</h3>
+    <p>Tu hermana te envía el origen de la transmisión. En el centro del enjambre, la Reina repite la orden de cierre a intervalos exactos. Marcas las coordenadas. «La próxima vez que oigas mis dos golpes», le dices, «ten a todos listos junto a esa puerta».</p>`;
 }
 
 const mejoras = [
-  ['vel','Motores','+12 % de velocidad'], ['dano','Potencia','+15 % de daño en todas las armas'],
-  ['cadencia','Recarga rápida','+12 % de cadencia'], ['iman','Imán','+40 % de alcance para atraer cristales'],
+  ['vel','Motores','+12 % de velocidad'], ['dano','Potencia','+15 % de daño, excepto el Repulsor'],
+  ['cadencia','Recarga rápida','+12 % de cadencia, excepto el Repulsor'], ['iman','Imán','+40 % de alcance para atraer cristales'],
   ['vida','Casco reforzado','+25 de vida máxima y recuperas 25 de vida'], ['regen','Reparación','Recuperas 0,6 de vida por segundo'],
   ['esquive','Esquive extra','Una carga más, hasta cuatro'], ['curar','Botiquín','Puede aparecer con menos del 70 % de vida. Recupera hasta la mitad de tu vida máxima.']
 ];
@@ -42,7 +52,7 @@ export function guia(zona, practicar) {
       <div class="cristal">◆</div><p>Acércate a los cristales que dejan los enemigos. Al llenar la barra de experiencia aparecen tres cartas.</p></div><button class="practicar">Practicar los controles</button>`;
       vista.querySelector('button').onclick = practicar;
     } else if (i === 1) {
-      vista.innerHTML = '<p>Así se ve el ataque de cada arma. Una carta puede desbloquearla o subir su nivel.</p><div class="arsenal">'+armas()+'</div>';
+      vista.innerHTML = '<p>Así se ve el ataque de cada arma. Las cartas desbloquean armas y mejoran las que ya tienes. El Repulsor tiene un único nivel.</p><div class="arsenal">'+armas()+'</div>';
     } else {
       vista.innerHTML = `<h3>Así aparecen las cartas</h3><p>${movil ? 'Toca una tarjeta' : 'Pulsa 1, 2 o 3, o haz clic en una tarjeta'}. En la partida el combate continúa mientras eliges. Prueba esta bandeja de ejemplo.</p>
       <div class="ejemplo-cartas">${bandeja()}</div><p class="seleccion" aria-live="polite">Elige una mejora de ejemplo.</p>

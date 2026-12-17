@@ -219,7 +219,11 @@ export class Simulacion extends Emisor {
     const N = naveDe(idx), j = this.jugador;
     j.hpMax = N.hp; j.hp = N.hp; j.nivel = 1; j.xp = 0; j.xpSig = xpSiguiente(1, this.escenariosCompletados);
     j.mods = { vel: N.vel, iman: N.iman, dano: N.dano, cadencia: N.cadencia, regen: N.regen };
-    j.armas = { ...N.armas }; j.cd = {}; for (const a of Object.keys(j.armas)) j.cd[a] = 0.4 + 0.2 * Object.keys(j.cd).length;
+    const recargaRepulsor = j.cd.repulsor || 0;
+    j.armas = { ...N.armas };
+    j.cd = {};
+    for (const a of Object.keys(j.armas)) j.cd[a] = 0.4 + 0.2 * Object.keys(j.cd).length;
+    j.cd.repulsor = recargaRepulsor;
     j.orbAng = 0; j.inv = 0; j.automata = new Automata(NAVE);
     this.cargasMax = N.esquives; this.red = new RedPetri(redEsquive(N.esquives));
     this.stats.mejoras = []; this.pendientes = 0; this.opciones = []; this.heredadas = new Set();
@@ -231,12 +235,12 @@ export class Simulacion extends Emisor {
     const orden = Object.entries(P.armas).sort((a, b) => b[1] - a[1]).slice(0, 2);
     for (const [id, n] of orden) {
       if (this.heredadas.has(`h:arma:${id}`)) continue;
-      const A = ARMAS[id], act = j.armas[id] || 0, k = Math.min(n, HERENCIA.armaMax);
-      if (act >= MAX_NIVEL_ARMA) continue;
+      const A = ARMAS[id], act = j.armas[id] || 0, k = Math.min(n, HERENCIA.armaMax, A.maxNivel ?? MAX_NIVEL_ARMA);
+      if (act >= (A.maxNivel ?? MAX_NIVEL_ARMA)) continue;
       pool.push({ id: `h:arma:${id}`, titulo: `Herencia: ${A.nombre}`, cat: 'HERENCIA', icono: id, css: A.css, beneficio: act ? `${A.nombre} +1 nivel` : `${A.nombre} nivel ${k}`, detalle: act ? `Tu ${A.nombre} sube un nivel.` : `Te llevas tu ${A.nombre} al nivel ${k}.`, desc: '', peso: 3, k });
     }
     const G = (id, cat, icono, css, beneficio, detalle, titulo) => { if (!this.heredadas.has(`h:${id}`)) pool.push({ id: `h:${id}`, titulo: `Herencia: ${titulo}`, cat: 'HERENCIA', icono, css, beneficio, detalle, desc: detalle, peso: 1.5 }); };
-    G('p:dano', 'DAÑO', 'dano', '#ff7a1a', '+15 % daño', 'Afecta a todas tus armas.', 'Potencia');
+    G('p:dano', 'DAÑO', 'dano', '#ff7a1a', '+15 % daño', 'Aumenta el daño de las armas salvo el Repulsor.', 'Potencia');
     G('p:cadencia', 'CADENCIA', 'cadencia', '#ffd400', '+12 % cadencia', 'Tus armas disparan más seguido.', 'Recarga rápida');
     G('p:vida', 'VIDA', 'vida', '#00ff9c', '+25 vida máxima', 'Más resistencia.', 'Casco reforzado');
     G('p:vel', 'MOVILIDAD', 'vel', '#7aa2ff', '+12 % velocidad', 'Tu nave se mueve más rápido.', 'Motores');
@@ -257,7 +261,6 @@ export class Simulacion extends Emisor {
     const m = { dano: 1, cadencia: 1 }, a = statsArma[id](n, m), b = statsArma[id](n + 1, m);
     const pct = (x, y) => Math.round((y / x - 1) * 100), f = (v) => v.toFixed(0);
     if (id === 'laser') return { beneficio: b.balas > a.balas ? `+${b.balas - a.balas} proyectil` : `+${pct(a.dano, b.dano)} % daño`, detalle: `Daño ${f(a.dano)} → ${f(b.dano)}, cadencia +${Math.round((a.cada / b.cada - 1) * 100)} %, ${b.balas} proyectil(es)` };
-    if (id === 'repulsor') return { beneficio: '+Empuje', detalle: `Con ${b.minimo} enemigos cerca: hasta ${b.dano} de daño, radio ${b.radio.toFixed(1)} y más empuje.` };
     if (id === 'pulso') return { beneficio: `+${pct(a.dano, b.dano)} % daño`, detalle: `Radio ${a.radio.toFixed(1)} → ${b.radio.toFixed(1)}, cada ${b.cada.toFixed(1)} s` };
     if (id === 'orbitas') return { beneficio: `+${b.cantidad - a.cantidad} aro`, detalle: `${b.cantidad} esferas, daño ${f(a.dano)} → ${f(b.dano)}` };
     return { beneficio: `+${pct(a.dano, b.dano)} % daño`, detalle: `Daño ${f(a.dano)} → ${f(b.dano)}, cada ${b.cada.toFixed(1)} s` };
@@ -268,12 +271,12 @@ export class Simulacion extends Emisor {
     for (const id of Object.keys(ARMAS)) {
       const n = j.armas[id] || 0, A = ARMAS[id];
       if (n === 0) pool.push({ id: `arma:${id}`, titulo: `Nueva arma: ${A.nombre}`, desc: A.desc, detalle: A.desc, css: A.css, icono: id, cat: 'NUEVA ARMA', beneficio: CORTO[id], peso: 3 });
-      else if (n < MAX_NIVEL_ARMA) { const t = this.beneficioArma(id, n); pool.push({ id: `arma:${id}`, titulo: `${A.nombre} nivel ${n + 1}`, desc: t.detalle, detalle: t.detalle, css: A.css, icono: id, cat: A.nombre.toUpperCase(), beneficio: t.beneficio, peso: 2 }); }
+      else if (n < (A.maxNivel ?? MAX_NIVEL_ARMA)) { const t = this.beneficioArma(id, n); pool.push({ id: `arma:${id}`, titulo: `${A.nombre} nivel ${n + 1}`, desc: t.detalle, detalle: t.detalle, css: A.css, icono: id, cat: A.nombre.toUpperCase(), beneficio: t.beneficio, peso: 2 }); }
     }
     const P = (id, cat, icono, css, beneficio, detalle, titulo, peso = 1) => pool.push({ id, cat, icono, css, beneficio, detalle, desc: detalle, titulo, peso });
     P('p:vel', 'MOVILIDAD', 'vel', '#7aa2ff', '+12 % velocidad', 'Tu nave se mueve más rápido.', 'Motores');
-    P('p:dano', 'DAÑO', 'dano', '#ff7a1a', '+15 % daño', 'Afecta a todas tus armas.', 'Potencia');
-    P('p:cadencia', 'CADENCIA', 'cadencia', '#ffd400', '+12 % cadencia', 'Todas tus armas disparan más seguido.', 'Recarga rápida');
+    P('p:dano', 'DAÑO', 'dano', '#ff7a1a', '+15 % daño', 'Aumenta el daño de las armas salvo el Repulsor.', 'Potencia');
+    P('p:cadencia', 'CADENCIA', 'cadencia', '#ffd400', '+12 % cadencia', 'Acelera las armas salvo el Repulsor.', 'Recarga rápida');
     P('p:iman', 'IMÁN', 'iman', '#c6ff00', '+40 % imán', 'Recoges cristales desde más lejos.', 'Imán');
     P('p:vida', 'VIDA', 'vida', '#00ff9c', '+25 vida máxima', 'También recupera 25 de vida.', 'Casco reforzado');
     P('p:regen', 'VIDA', 'regen', '#00ff9c', '+0.6 vida/s', 'Regeneración continua.', 'Reparación');
@@ -295,7 +298,8 @@ export class Simulacion extends Emisor {
     const j = this.jugador, op = this.opciones.find((o) => o.id === id);
     if (!op) return false;
     if (herencia) { this.heredadas.add(id); id = id.slice(2); }
-    if (op.k && id.startsWith('arma:')) { const a = id.slice(5); j.armas[a] = (j.armas[a] || 0) > 0 ? j.armas[a] + 1 : op.k; j.cd[a] = 0.5; }
+    if (id === 'arma:repulsor') { j.armas.repulsor = 1; j.cd.repulsor = Math.max(0, j.cd.repulsor || 0); }
+    else if (op.k && id.startsWith('arma:')) { const a = id.slice(5); j.armas[a] = (j.armas[a] || 0) > 0 ? j.armas[a] + 1 : op.k; j.cd[a] = 0.5; }
     else if (id.startsWith('arma:')) { const a = id.slice(5); j.armas[a] = (j.armas[a] || 0) + 1; if (j.armas[a] === 1) { j.cd[a] = 0.5; } }
     else if (id === 'p:vel') j.mods.vel *= 1.12;
     else if (id === 'p:dano') j.mods.dano *= 1.15;
@@ -335,6 +339,7 @@ export class Simulacion extends Emisor {
     return mejor;
   }
   armar(h) {
+    if (!this.jugador.armas.repulsor && this.jugador.cd.repulsor > 0) this.jugador.cd.repulsor = Math.max(0, this.jugador.cd.repulsor - h);
     const j = this.jugador, m = j.mods;
     for (const id of Object.keys(j.armas)) {
       const n = j.armas[id];
@@ -381,7 +386,7 @@ export class Simulacion extends Emisor {
           }
         }
       } else if (id === 'repulsor') {
-        const s = statsArma.repulsor(n, m);
+        const s = statsArma.repulsor();
         const blancos = this.enemigos.filter(e => e.automata.estado !== 'Destruido' && dist(e, j) <= s.radio);
         if (blancos.length < s.minimo) { j.cd.repulsor = 0.2; continue; }
         j.cd.repulsor = s.cada;
